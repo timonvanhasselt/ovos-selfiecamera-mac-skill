@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-selfiecamera-mac-skill"
+version = "0.0.1"
+authors = [
+  { name="Timon van Hasselt", email="timonvanhasselt@visio.org" },
+]
+description = "A camera and selfie skill for OVOS on macOS using PyHTMX"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "ovos-workshop>=2.4.0",
+    "pyhtmx-lib>=0.0.8",
+    "ovos-pyhtmx-gui-client>=0.0.1",
+    "Pillow", 
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ovos_selfiecamera_mac_skill = [
+    "locale/*/*/*.intent",
+    "locale/*/*/*.dialog",
+    "gui/py-htmx/*.py",
+    "here.png"
+]
+
+[project.entry-points."ovos.plugin.skill"]
+"ovos-selfiecamera-mac-skill" = "ovos_selfiecamera_mac_skill:PhotoCountdownSkill"
